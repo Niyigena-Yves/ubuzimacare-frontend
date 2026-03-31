@@ -11,15 +11,17 @@ export async function POST(req){
     try{
 
         const data=await resend.emails.send({
-            from: 'Doctor-Appointment-Booking@tubeguruji-app.tubeguruji.com',
+            from: 'UbuzimaCare <onboarding@resend.dev>',
             to: [response.data.Email],
             subject: 'Appointment Booking Confirmation',
             react: EmailTemplate({result})
           });
         return NextResponse.json({data})
     }
-    catch(error)
+    catch(e)
     {
-        return NextResponse.json({error})
+        // Log the detailed error to the server console for debugging
+        console.error("Failed to send email:", e);
+        return NextResponse.json({error: 'Failed to send email.'})
     }
 }

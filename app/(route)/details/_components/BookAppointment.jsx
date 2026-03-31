@@ -78,7 +78,10 @@ function BookAppointment({doctor}) {
   }
   return (
 <Dialog>
-  <DialogTrigger render={<Button className="mt-3 rounded-full">Book Appointment</Button>} />
+  <DialogTrigger>
+  <Button className="mt-3 rounded-full">Book Appointment</Button>
+
+  </DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogTitle>Book Appointment</DialogTitle>

@@ -32,7 +32,6 @@ const Header = () => {
                 <span className='text-2xl font-bold tracking-tight text-blue-600'>UbuzimaCare</span>
             </div>
             <div className='hidden md:flex flex-1 justify-center items-center gap-8'>
-                <span className='text-sm text-gray-500'>Welcome, {firstName}</span>
                 <ul className='flex gap-8'>
                   {Menu.map((item, index) => (
                     <Link href={item.path} key={index}>

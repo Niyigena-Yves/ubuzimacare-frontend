@@ -6,25 +6,19 @@ import React, { useEffect, useState } from 'react'
 function Search({params}) {
 
   const [doctorList,setDoctorList]=useState([]);
-  const [cname,setCname]=useState('');
-
   useEffect(()=>{
-    Promise.resolve(params).then(resolved => {
-      const categoryName = resolved?.cname || '';
-      setCname(categoryName);
-      getDoctors(categoryName);
-    });
-  },[params]);
+    console.log(params.cname);
+    getDoctors();
+  },[])
 
-  const getDoctors=(categoryName)=>{
-    if (!categoryName) return;
-    GlobalApi.getDoctorByCategory(categoryName).then(resp=>{
+  const getDoctors=()=>{
+    GlobalApi.getDoctorByCategory(params.cname).then(resp=>{
       setDoctorList(resp.data.data);
     })
   }
   return (
     <div className='mt-5'>
-        <DoctorList heading={cname}
+        <DoctorList heading={params.cname}
         doctorList={doctorList}
         />
     </div>

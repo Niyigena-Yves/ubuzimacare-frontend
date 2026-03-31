@@ -1,18 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: false,
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'res.cloudinary.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'gravatar.com',
-      },
-    ],
-  },
+    reactStrictMode: false,
+    images:{
+        domains:['res.cloudinary.com','lh3.googleusercontent.com'],
+        unoptimized:true
+    }
 };
 
 export default nextConfig;

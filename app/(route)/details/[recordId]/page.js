@@ -1,19 +1,17 @@
 "use client"
 import GlobalApi from '@/app/_utils/GlobalApi'
 import React, { useEffect, useState } from 'react'
-import { useParams } from 'next/navigation'
 import DoctorDetail from '../_components/DoctorDetail';
 import DoctorSuggestionList from '../_components/DoctorSuggestionList';
 
-function Details() {
-  const params = useParams();
+function Details({params}) {
 
-  const [doctor, setDoctor] = useState();
-  useEffect(() => {
+  const [doctor,setDoctor]=useState();
+  useEffect(()=>{
     getDoctorById();
-  }, [])
-  const getDoctorById = () => {
-    GlobalApi.getDoctorById(params.recordId).then(resp => {
+  },[])
+  const getDoctorById=()=>{
+    GlobalApi.getDoctorById(params.recordId).then(resp=>{
       setDoctor(resp.data.data);
     })
   }
@@ -24,12 +22,12 @@ function Details() {
       <div className='grid grid-cols-1 lg:grid-cols-4 '>
         {/* Doctor Detail  */}
         <div className=' col-span-3'>
-          {doctor && <DoctorDetail doctor={doctor} />}
-
+        {doctor&& <DoctorDetail doctor={doctor} />}
+         
         </div>
         {/* Doctor Suggestion  */}
         <div>
-          <DoctorSuggestionList />
+          <DoctorSuggestionList/>
         </div>
       </div>
     </div>
