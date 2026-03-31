@@ -14,13 +14,24 @@ const getCategory =() => axiosClient.get("/categories?populate=*");
 
 const getDoctorList =() => axiosClient.get("/doctors?populate=*");
 
-const getAppointments =() => axiosClient.get("/appointments?populate=*");
+const getDoctorByCategory =(categoryName) => axiosClient.get(`/doctors?populate=*&filters[categories][Name][$eq]=${encodeURIComponent(categoryName)}`);
 
-const GlobalApi = {
-  getCategory,
-  getDoctorList,
-  getAppointments,
-};
+const getDoctorById=(id)=>axiosClient.get('/doctors/'+id+"?populate=*")
 
-export { getCategory, getDoctorList, getAppointments };
-export default GlobalApi; 
+ const bookAppointment=(data)=>axiosClient.post('/appointments',data);
+ 
+    const getUserBookingList=(userEmail)=>axiosClient.get("/appointments?[filters][Email][$eq]="+userEmail+"&populate[doctor][populate][image][populate][0]=url&populate=*")
+
+    const deleteBooking=(id)=>axiosClient.delete('/appointments/'+id)
+ 
+    const sendEmail=(data)=>axios.post('/api/sendEmail',data);
+    export default{
+    getCategory,
+    getDoctorList,
+    getDoctorByCategory,
+    getDoctorById,
+    bookAppointment,
+    getUserBookingList,
+    deleteBooking,
+    sendEmail
+}
